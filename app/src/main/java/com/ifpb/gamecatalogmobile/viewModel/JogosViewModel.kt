@@ -31,7 +31,7 @@ class JogosViewModel : ViewModel() {
         carregarMinhaColecao()
     }
 
-    // 1. GET - RAWG
+    // RAWG
     fun carregarJogosPopulares() {
         viewModelScope.launch {
             _carregando.value = true
@@ -45,7 +45,6 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    // 2. GET - MockAPI
     fun carregarMinhaColecao() {
         viewModelScope.launch {
             try {
@@ -56,7 +55,6 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    // 3. POST - Salva um jogo da RAWG na sua coleção do MockAPI
     fun adicionarAosFavoritos(jogoRawg: JogoRawg) {
         viewModelScope.launch {
             try {
@@ -74,7 +72,6 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    // 4. PUT - Atualiza o status/nota de um jogo na nuvem
     fun atualizarJogoColecao(jogo: JogoColecao, novoStatus: String) {
         if (jogo.id == null) return
         viewModelScope.launch {
@@ -88,7 +85,6 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    // 5. DELETE - Remove um jogo da nuvem
     fun removerDaColecao(id: String) {
         viewModelScope.launch {
             try {
