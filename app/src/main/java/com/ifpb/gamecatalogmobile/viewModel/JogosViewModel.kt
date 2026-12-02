@@ -123,30 +123,36 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    fun adicionarAosFavoritos(jogoRawg: JogoRawg, nota: Int = 5, anotacao: String = "") {
+    fun adicionarAosFavoritos(jogoRawg: JogoRawg, nota: Int = 0, anotacao: String = "") {
         viewModelScope.launch {
             try {
                 val novoJogo = JogoColecao(
                     titulo = jogoRawg.titulo,
                     capaUrl = jogoRawg.capaUrl ?: "",
                     status = "Quero Jogar",
-                    notaPessoal = nota,
+                    notaPessoal = nota.coerceIn(0, 5),
                     anotacao = anotacao
                 )
                 repository.adicionarColecao(novoJogo)
                 carregarMinhaColecao()
             } catch (e: Exception) {
+                print(e)
                 e.printStackTrace()
             }
         }
     }
 
-    fun atualizarAvaliacao(jogo: JogoColecao, novaNota: Int, novaAnotacao: String, novoStatus: String) {
+    fun atualizarJogoColecao(
+        jogo: JogoColecao,
+        novaNota: Int,
+        novaAnotacao: String,
+        novoStatus: String
+    ) {
         if (jogo.id == null) return
         viewModelScope.launch {
             try {
                 val jogoAtualizado = jogo.copy(
-                    notaPessoal = novaNota,
+                    notaPessoal = novaNota.coerceIn(0, 5),
                     anotacao = novaAnotacao,
                     status = novoStatus
                 )
@@ -157,7 +163,6 @@ class JogosViewModel : ViewModel() {
             }
         }
     }
-
     fun removerDaColecao(id: String) {
         viewModelScope.launch {
             try {

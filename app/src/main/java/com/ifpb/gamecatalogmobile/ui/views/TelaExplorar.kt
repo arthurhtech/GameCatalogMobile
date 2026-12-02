@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ifpb.gamecatalogmobile.data.model.JogoRawg
@@ -22,6 +23,7 @@ fun TelaExplorar(
     viewModel: JogosViewModel,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val jogos by viewModel.jogosPopulares.collectAsState()
     val textoBusca by viewModel.textoBusca.collectAsState()
     val filtroAtual by viewModel.filtroAtual.collectAsState()

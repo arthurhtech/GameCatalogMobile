@@ -5,6 +5,6 @@ data class JogoColecao(
     val titulo: String,
     val capaUrl: String,
     val status: String,
-    val notaPessoal: Int = 5,  // De 1 a 5 estrelas
-    val anotacao: String = ""
+    val notaPessoal: Int = 0, // 0 a 5
+    val anotacao: String? = ""
 )

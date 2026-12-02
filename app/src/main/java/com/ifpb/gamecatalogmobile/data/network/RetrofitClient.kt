@@ -14,7 +14,7 @@ object RetrofitClient {
 
     private val retrofitMockApi: Retrofit by lazy {
         Retrofit.Builder()
-            .baseUrl("https://6b1061fcc997849d0c51be9e.mockapi.io/api/v1/")
+            .baseUrl("https://6b1061fcc997849d0c51be9e.mockapi.io/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
