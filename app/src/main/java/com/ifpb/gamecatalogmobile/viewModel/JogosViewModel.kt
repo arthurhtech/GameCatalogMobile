@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 enum class FiltroCatalogo(val label: String, val orderingParam: String?) {
     RELEVANTES("Em Alta", null),
@@ -42,6 +45,7 @@ class JogosViewModel : ViewModel() {
 
     private var paginaAtual = 1
     private var fimDaLista = false
+    private var buscaJob: Job? = null
 
     init {
         carregarJogosPopulares()
@@ -50,10 +54,21 @@ class JogosViewModel : ViewModel() {
 
     fun atualizarBusca(novoTexto: String) {
         _textoBusca.value = novoTexto
-        carregarJogosPopulares()
+        buscaJob?.cancel() // Esperar digitação acabar
+
+        if (novoTexto.isBlank()) {
+            carregarJogosPopulares() // Se vazio
+            return
+        }
+
+        buscaJob = viewModelScope.launch {
+            delay(500L.milliseconds)
+            carregarJogosPopulares()
+        }
     }
 
     fun selecionarFiltro(novoFiltro: FiltroCatalogo) {
+        buscaJob?.cancel()
         _filtroAtual.value = novoFiltro
         carregarJogosPopulares()
     }
