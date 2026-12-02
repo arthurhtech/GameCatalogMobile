@@ -1,5 +1,6 @@
 package com.ifpb.gamecatalogmobile.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,6 +24,7 @@ fun TelaExplorar(
     viewModel: JogosViewModel,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val colecao by viewModel.minhaColecao.collectAsState()
     val jogos by viewModel.jogosPopulares.collectAsState()
     val textoBusca by viewModel.textoBusca.collectAsState()
@@ -149,7 +151,9 @@ fun TelaExplorar(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.adicionarAosFavoritos(jogo)
+                        viewModel.adicionarAosFavoritos(jogo) { mensagem ->
+                            Toast.makeText(context, mensagem, Toast.LENGTH_SHORT).show()
+                        }
                         jogoSelecionado = null
                     },
                     enabled = !jaFavoritado

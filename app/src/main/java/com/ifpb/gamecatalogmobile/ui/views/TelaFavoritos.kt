@@ -16,12 +16,15 @@ import com.ifpb.gamecatalogmobile.data.model.JogoColecao
 import com.ifpb.gamecatalogmobile.ui.components.AvaliacaoEstrelas
 import com.ifpb.gamecatalogmobile.ui.components.FavoritoCard
 import com.ifpb.gamecatalogmobile.viewModel.JogosViewModel
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun TelaFavoritos(
     viewModel: JogosViewModel,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val colecao by viewModel.minhaColecao.collectAsState()
     var jogoEmEdicao by remember { mutableStateOf<JogoColecao?>(null) }
 
@@ -145,7 +148,9 @@ fun TelaFavoritos(
                         novaNota = notaSelecionada,
                         novaAnotacao = anotacaoTexto,
                         novoStatus = statusSelecionado
-                    )
+                    ) { mensagem ->
+                        Toast.makeText(context, mensagem, Toast.LENGTH_SHORT).show()
+                    }
                     jogoEmEdicao = null
                 }) {
                     Text("Salvar")
@@ -154,7 +159,11 @@ fun TelaFavoritos(
             dismissButton = {
                 TextButton(
                     onClick = {
-                        jogo.id?.let { viewModel.removerDaColecao(it) }
+                        jogo.id?.let { id ->
+                            viewModel.removerDaColecao(id) { mensagem ->
+                                Toast.makeText(context, mensagem, Toast.LENGTH_SHORT).show()
+                            }
+                        }
                         jogoEmEdicao = null
                     },
                     colors = ButtonDefaults.textButtonColors(

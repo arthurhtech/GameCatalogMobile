@@ -120,7 +120,12 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    fun adicionarAosFavoritos(jogoRawg: JogoRawg, nota: Int = 0, anotacao: String = "") {
+    fun adicionarAosFavoritos(
+        jogoRawg: JogoRawg,
+        nota: Int = 0,
+        anotacao: String = "",
+        onResultado: (String) -> Unit = {}
+    ) {
         viewModelScope.launch {
             try {
                 val novoJogo = JogoColecao(
@@ -132,9 +137,10 @@ class JogosViewModel : ViewModel() {
                 )
                 repository.adicionarColecao(novoJogo)
                 carregarMinhaColecao()
+                onResultado("Adicionado aos favoritos!")
             } catch (e: Exception) {
-                print(e)
                 e.printStackTrace()
+                onResultado("Erro ao favoritar jogo.")
             }
         }
     }
@@ -143,7 +149,8 @@ class JogosViewModel : ViewModel() {
         jogo: JogoColecao,
         novaNota: Int,
         novaAnotacao: String,
-        novoStatus: String
+        novoStatus: String,
+        onResultado: (String) -> Unit = {}
     ) {
         if (jogo.id == null) return
         viewModelScope.launch {
@@ -155,18 +162,26 @@ class JogosViewModel : ViewModel() {
                 )
                 repository.atualizarColecao(jogo.id, jogoAtualizado)
                 carregarMinhaColecao()
+                onResultado("Alterações salvas!")
             } catch (e: Exception) {
                 e.printStackTrace()
+                onResultado("Erro ao atualizar jogo.")
             }
         }
     }
-    fun removerDaColecao(id: String) {
+
+    fun removerDaColecao(
+        id: String,
+        onResultado: (String) -> Unit = {}
+    ) {
         viewModelScope.launch {
             try {
                 repository.removerColecao(id)
                 carregarMinhaColecao()
+                onResultado("Jogo removido da estante.")
             } catch (e: Exception) {
                 e.printStackTrace()
+                onResultado("Erro ao remover jogo.")
             }
         }
     }
