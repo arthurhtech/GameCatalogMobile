@@ -10,8 +10,13 @@ class JogosRepository {
     private val rawgApiKey = "99b265750bec4878a9271911680f13e4"
 
     // GET (RAWG) - Busca vitrine pública
-    suspend fun obterJogosPopulares(): List<JogoRawg> {
-        val resposta = RetrofitClient.rawgService.obterJogosPopulares(apiKey = rawgApiKey)
+
+    suspend fun buscarJogos(busca: String? = null, ordenacao: String? = null): List<JogoRawg> {
+        val resposta = RetrofitClient.rawgService.buscarJogos(
+            apiKey = rawgApiKey,
+            busca = busca?.takeIf { it.isNotBlank() },
+            ordenacao = ordenacao
+        )
         return resposta.results
     }
 

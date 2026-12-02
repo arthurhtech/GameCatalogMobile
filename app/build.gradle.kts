@@ -41,6 +41,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
+    implementation("androidx.compose.material:material-icons-core")
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
@@ -52,18 +53,18 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    dependencies {
-        // ... dependências padrão do Compose já existentes ...
 
-        // Retrofit para chamadas HTTP
-        implementation("com.squareup.retrofit2:retrofit:2.9.0")
-        // Converter GSON para transformar JSON em Data Classes Kotlin
-        implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    // ... dependências padrão do Compose já existentes ...
 
-        // Coil para carregar imagens assíncronas via URL no Jetpack Compose
-        implementation("io.coil-kt:coil-compose:2.6.0")
+    // Retrofit para chamadas HTTP
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    // Converter GSON para transformar JSON em Data Classes Kotlin
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
 
-        // ViewModel e Lifecycle para Compose
-        implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
-    }
+    // Coil para carregar imagens assíncronas via URL no Jetpack Compose
+    implementation("io.coil-kt:coil-compose:2.6.0")
+
+    // ViewModel e Lifecycle para Compose
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
+
 }

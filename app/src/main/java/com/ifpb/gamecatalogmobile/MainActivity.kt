@@ -11,7 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ifpb.gamecatalogmobile.ui.TelaExplorar
 import com.ifpb.gamecatalogmobile.ui.theme.GameCatalogMobileTheme
+import com.ifpb.gamecatalogmobile.viewModel.JogosViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,9 +22,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GameCatalogMobileTheme {
+                val jogosViewModel: JogosViewModel = viewModel()
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    TelaExplorar(
+                        viewModel = jogosViewModel,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

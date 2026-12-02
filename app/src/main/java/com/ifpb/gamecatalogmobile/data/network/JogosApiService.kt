@@ -8,8 +8,10 @@ interface JogosApiService {
 
     // 1. GET (RAWG): Busca lista de jogos populares públicos
     @GET("https://api.rawg.io/api/games")
-    suspend fun obterJogosPopulares(
+    suspend fun buscarJogos(
         @Query("key") apiKey: String,
+        @Query("search") busca: String? = null,
+        @Query("ordering") ordenacao: String? = null,
         @Query("page_size") pageSize: Int = 15
     ): RawgResponse
 

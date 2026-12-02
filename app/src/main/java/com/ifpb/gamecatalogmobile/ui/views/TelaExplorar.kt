@@ -1,0 +1,141 @@
+package com.ifpb.gamecatalogmobile.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.ifpb.gamecatalogmobile.data.model.JogoRawg
+import com.ifpb.gamecatalogmobile.ui.components.GameCard
+import com.ifpb.gamecatalogmobile.viewModel.FiltroCatalogo
+import com.ifpb.gamecatalogmobile.viewModel.JogosViewModel
+
+@Composable
+fun TelaExplorar(
+    viewModel: JogosViewModel,
+    modifier: Modifier = Modifier
+) {
+    val jogos by viewModel.jogosPopulares.collectAsState()
+    val textoBusca by viewModel.textoBusca.collectAsState()
+    val filtroAtual by viewModel.filtroAtual.collectAsState()
+    val carregando by viewModel.carregando.collectAsState()
+    val mensagemErro by viewModel.mensagemErro.collectAsState()
+
+    var jogoSelecionado by remember { mutableStateOf<JogoRawg?>(null) }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp)
+    ) {
+        Text(
+            text = "PlayDex",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(vertical = 12.dp)
+        )
+
+        OutlinedTextField(
+            value = textoBusca,
+            onValueChange = { viewModel.atualizarBusca(it) },
+            placeholder = { Text("Buscar jogo...") },
+            singleLine = true,
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Buscar") },
+            trailingIcon = {
+                if (textoBusca.isNotEmpty()) {
+                    IconButton(onClick = { viewModel.atualizarBusca("") }) {
+                        Icon(Icons.Default.Clear, contentDescription = "Limpar")
+                    }
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            FiltroCatalogo.entries.forEach { filtro ->
+                FilterChip(
+                    selected = filtroAtual == filtro,
+                    onClick = { viewModel.selecionarFiltro(filtro) },
+                    label = { Text(filtro.label) }
+                )
+            }
+        }
+
+        when {
+            carregando -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            }
+            mensagemErro != null -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(mensagemErro ?: "")
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(onClick = { viewModel.carregarJogosPopulares() }) {
+                            Text("Tentar novamente")
+                        }
+                    }
+                }
+            }
+            jogos.isEmpty() -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("Nenhum jogo encontrado.")
+                }
+            }
+            else -> {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(jogos, key = { it.id }) { jogo ->
+                        GameCard(
+                            jogo = jogo,
+                            onClick = { jogoSelecionado = jogo }
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    jogoSelecionado?.let { jogo ->
+        AlertDialog(
+            onDismissRequest = { jogoSelecionado = null },
+            title = { Text(text = jogo.titulo, fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Nota RAWG: ★ ${jogo.nota}")
+                    Text("Lançamento: ${jogo.dataLancamento ?: "Não informado"}")
+                    Text("Gêneros: ${jogo.generosFormatados()}")
+                    Text("Plataformas: ${jogo.plataformasFormatadas()}")
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    viewModel.adicionarAosFavoritos(jogo)
+                    jogoSelecionado = null
+                }) {
+                    Text("Favoritar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { jogoSelecionado = null }) {
+                    Text("Fechar")
+                }
+            }
+        )
+    }
+}
