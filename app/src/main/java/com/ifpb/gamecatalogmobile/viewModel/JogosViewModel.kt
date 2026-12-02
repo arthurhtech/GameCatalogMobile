@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 enum class FiltroCatalogo(val label: String, val orderingParam: String?) {
-    RELEVANTES("Relevantes atualmente", null),
-    TOP_JOGOS("Top jogos", "-metacritic")
+    RELEVANTES("Em Alta", null),
+    TOP_JOGOS("Mais bem avaliados", "-metacritic")
 }
 
 class JogosViewModel : ViewModel() {

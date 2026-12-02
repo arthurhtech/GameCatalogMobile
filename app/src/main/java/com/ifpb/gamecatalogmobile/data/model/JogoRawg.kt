@@ -11,6 +11,7 @@ data class JogoRawg(
     @SerializedName("name") val titulo: String,
     @SerializedName("background_image") val capaUrl: String?,
     @SerializedName("rating") val nota: Double,
+    @SerializedName("metacritic") val metacritic: Int? = null,
     @SerializedName("released") val dataLancamento: String?,
     @SerializedName("genres") val generos: List<GeneroDto>? = emptyList(),
     @SerializedName("platforms") val plataformas: List<PlataformaWrapper>? = emptyList()

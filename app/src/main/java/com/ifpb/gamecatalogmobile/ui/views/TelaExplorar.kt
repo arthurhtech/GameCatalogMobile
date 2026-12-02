@@ -142,7 +142,12 @@ fun TelaExplorar(
             title = { Text(text = jogo.titulo, fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Nota RAWG: ★ ${jogo.nota}")
+                    if (jogo.nota > 0.0) {
+                        Text("Nota RAWG: ★ ${jogo.nota}")
+                    }
+                    if ((jogo.metacritic ?: 0) > 0) {
+                        Text("Metacritic: ${jogo.metacritic}")
+                    }
                     Text("Lançamento: ${jogo.dataLancamento ?: "Não informado"}")
                     Text("Gêneros: ${jogo.generosFormatados()}")
                     Text("Plataformas: ${jogo.plataformasFormatadas()}")
