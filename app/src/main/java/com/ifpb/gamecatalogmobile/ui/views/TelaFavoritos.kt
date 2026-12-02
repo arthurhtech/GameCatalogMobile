@@ -43,7 +43,7 @@ fun TelaFavoritos(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Minha Estante",
+                text = "Minha Biblioteca",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
