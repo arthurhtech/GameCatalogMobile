@@ -123,14 +123,15 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    fun adicionarAosFavoritos(jogoRawg: JogoRawg) {
+    fun adicionarAosFavoritos(jogoRawg: JogoRawg, nota: Int = 5, anotacao: String = "") {
         viewModelScope.launch {
             try {
                 val novoJogo = JogoColecao(
                     titulo = jogoRawg.titulo,
                     capaUrl = jogoRawg.capaUrl ?: "",
                     status = "Quero Jogar",
-                    notaPessoal = 5
+                    notaPessoal = nota,
+                    anotacao = anotacao
                 )
                 repository.adicionarColecao(novoJogo)
                 carregarMinhaColecao()
@@ -140,15 +141,15 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    fun atualizarJogoColecao(
-        jogo: JogoColecao,
-        novoStatus: String,
-        novaNota: Int = jogo.notaPessoal
-    ) {
+    fun atualizarAvaliacao(jogo: JogoColecao, novaNota: Int, novaAnotacao: String, novoStatus: String) {
         if (jogo.id == null) return
         viewModelScope.launch {
             try {
-                val jogoAtualizado = jogo.copy(status = novoStatus, notaPessoal = novaNota)
+                val jogoAtualizado = jogo.copy(
+                    notaPessoal = novaNota,
+                    anotacao = novaAnotacao,
+                    status = novoStatus
+                )
                 repository.atualizarColecao(jogo.id, jogoAtualizado)
                 carregarMinhaColecao()
             } catch (e: Exception) {

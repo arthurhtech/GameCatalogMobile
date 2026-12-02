@@ -5,7 +5,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
 
-    // 1. Instância para a RAWG (API pública de leitura de jogos)
     private val retrofitRawg: Retrofit by lazy {
         Retrofit.Builder()
             .baseUrl("https://api.rawg.io/api/")
@@ -13,10 +12,9 @@ object RetrofitClient {
             .build()
     }
 
-    // 2. Instância para o seu MockAPI (Substitua a URL pela URL do seu projeto no MockAPI)
     private val retrofitMockApi: Retrofit by lazy {
         Retrofit.Builder()
-            .baseUrl("https://SUA_API_KEY_MOCKAPI.mockapi.io/api/v1/") // Cole aqui o link do seu MockAPI
+            .baseUrl("https://6b1061fcc997849d0c51be9e.mockapi.io/api/v1/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
