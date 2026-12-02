@@ -23,7 +23,7 @@ fun TelaExplorar(
     viewModel: JogosViewModel,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
+    val colecao by viewModel.minhaColecao.collectAsState()
     val jogos by viewModel.jogosPopulares.collectAsState()
     val textoBusca by viewModel.textoBusca.collectAsState()
     val filtroAtual by viewModel.filtroAtual.collectAsState()
@@ -133,6 +133,8 @@ fun TelaExplorar(
     }
 
     jogoSelecionado?.let { jogo ->
+        val jaFavoritado = colecao.any { it.titulo.equals(jogo.titulo, ignoreCase = true) }
+
         AlertDialog(
             onDismissRequest = { jogoSelecionado = null },
             title = { Text(text = jogo.titulo, fontWeight = FontWeight.Bold) },
@@ -145,11 +147,14 @@ fun TelaExplorar(
                 }
             },
             confirmButton = {
-                Button(onClick = {
-                    viewModel.adicionarAosFavoritos(jogo)
-                    jogoSelecionado = null
-                }) {
-                    Text("Favoritar")
+                Button(
+                    onClick = {
+                        viewModel.adicionarAosFavoritos(jogo)
+                        jogoSelecionado = null
+                    },
+                    enabled = !jaFavoritado
+                ) {
+                    Text(if (jaFavoritado) "Já na Estante" else "Favoritar")
                 }
             },
             dismissButton = {
