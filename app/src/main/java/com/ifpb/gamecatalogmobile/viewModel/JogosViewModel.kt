@@ -33,12 +33,18 @@ class JogosViewModel : ViewModel() {
     private val _minhaColecao = MutableStateFlow<List<JogoColecao>>(emptyList())
     val minhaColecao: StateFlow<List<JogoColecao>> = _minhaColecao.asStateFlow()
 
-    // Estados de UI (Carregamento e Erro)
+    // Estados de UI (Carregamento inicial, Paginação e Erro)
     private val _carregando = MutableStateFlow(false)
     val carregando: StateFlow<Boolean> = _carregando.asStateFlow()
 
+    private val _carregandoMais = MutableStateFlow(false)
+    val carregandoMais: StateFlow<Boolean> = _carregandoMais.asStateFlow()
+
     private val _mensagemErro = MutableStateFlow<String?>(null)
     val mensagemErro: StateFlow<String?> = _mensagemErro.asStateFlow()
+
+    private var paginaAtual = 1
+    private var fimDaLista = false
 
     init {
         carregarJogosPopulares()
@@ -55,21 +61,53 @@ class JogosViewModel : ViewModel() {
         carregarJogosPopulares()
     }
 
-    // RAWG (Carrega vitrine geral, busca ou filtro)
+    // RAWG (Carrega a primeira página da vitrine, busca ou filtro)
     fun carregarJogosPopulares() {
+        paginaAtual = 1
+        fimDaLista = false
         viewModelScope.launch {
             _carregando.value = true
             _mensagemErro.value = null
             try {
-                _jogosPopulares.value = repository.buscarJogos(
+                val resultados = repository.buscarJogos(
                     busca = _textoBusca.value,
-                    ordenacao = _filtroAtual.value.orderingParam
+                    ordenacao = _filtroAtual.value.orderingParam,
+                    pagina = 1
                 )
+                _jogosPopulares.value = resultados.distinctBy { it.id }
+                fimDaLista = resultados.isEmpty()
             } catch (e: Exception) {
                 _mensagemErro.value = "Falha ao carregar jogos. Verifique sua conexão."
                 e.printStackTrace()
             } finally {
                 _carregando.value = false
+            }
+        }
+    }
+
+    // RAWG (Carrega as próximas páginas ao chegar no fim da rolagem)
+    fun carregarMaisJogos() {
+        if (_carregando.value || _carregandoMais.value || fimDaLista) return
+
+        viewModelScope.launch {
+            _carregandoMais.value = true
+            val proximaPagina = paginaAtual + 1
+            try {
+                val novosJogos = repository.buscarJogos(
+                    busca = _textoBusca.value,
+                    ordenacao = _filtroAtual.value.orderingParam,
+                    pagina = proximaPagina
+                )
+                if (novosJogos.isEmpty()) {
+                    fimDaLista = true
+                } else {
+                    paginaAtual = proximaPagina
+                    _jogosPopulares.value = (_jogosPopulares.value + novosJogos).distinctBy { it.id }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            } finally {
+                _carregandoMais.value = false
             }
         }
     }

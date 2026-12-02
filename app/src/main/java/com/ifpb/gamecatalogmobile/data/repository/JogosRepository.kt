@@ -11,11 +11,12 @@ class JogosRepository {
 
     // GET (RAWG) - Busca vitrine pública
 
-    suspend fun buscarJogos(busca: String? = null, ordenacao: String? = null): List<JogoRawg> {
+    suspend fun buscarJogos(busca: String? = null, ordenacao: String? = null, pagina: Int = 1): List<JogoRawg> {
         val resposta = RetrofitClient.rawgService.buscarJogos(
             apiKey = rawgApiKey,
             busca = busca?.takeIf { it.isNotBlank() },
-            ordenacao = ordenacao
+            ordenacao = ordenacao,
+            pagina = pagina
         )
         return resposta.results
     }

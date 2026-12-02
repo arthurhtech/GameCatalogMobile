@@ -12,6 +12,7 @@ interface JogosApiService {
         @Query("key") apiKey: String,
         @Query("search") busca: String? = null,
         @Query("ordering") ordenacao: String? = null,
+        @Query("page") pagina: Int = 1,
         @Query("page_size") pageSize: Int = 15
     ): RawgResponse
 

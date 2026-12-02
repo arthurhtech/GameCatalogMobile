@@ -26,6 +26,7 @@ fun TelaExplorar(
     val textoBusca by viewModel.textoBusca.collectAsState()
     val filtroAtual by viewModel.filtroAtual.collectAsState()
     val carregando by viewModel.carregando.collectAsState()
+    val carregandoMais by viewModel.carregandoMais.collectAsState()
     val mensagemErro by viewModel.mensagemErro.collectAsState()
 
     var jogoSelecionado by remember { mutableStateOf<JogoRawg?>(null) }
@@ -98,6 +99,7 @@ fun TelaExplorar(
             else -> {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 16.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(jogos, key = { it.id }) { jogo ->
@@ -105,6 +107,23 @@ fun TelaExplorar(
                             jogo = jogo,
                             onClick = { jogoSelecionado = jogo }
                         )
+                    }
+
+                    item {
+                        LaunchedEffect(jogos.size) {
+                            viewModel.carregarMaisJogos()
+                        }
+
+                        if (carregandoMais) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator(modifier = Modifier.size(32.dp))
+                            }
+                        }
                     }
                 }
             }
