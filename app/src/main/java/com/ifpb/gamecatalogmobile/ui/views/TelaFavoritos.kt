@@ -102,12 +102,16 @@ fun TelaFavoritos(
                         fontWeight = FontWeight.SemiBold
                     )
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         opcoesStatus.forEach { status ->
                             FilterChip(
                                 selected = statusSelecionado == status,
                                 onClick = { statusSelecionado = status },
-                                label = { Text(status) }
+                                label = { Text(status) },
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                     }
@@ -148,28 +152,22 @@ fun TelaFavoritos(
                 }
             },
             dismissButton = {
-                Row {
-                    TextButton(
-                        onClick = {
-                            jogo.id?.let { viewModel.removerDaColecao(it) }
-                            jogoEmEdicao = null
-                        },
-                        colors = ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error
-                        )
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Remover",
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("Excluir")
-                    }
-
-                    TextButton(onClick = { jogoEmEdicao = null }) {
-                        Text("Cancelar")
-                    }
+                TextButton(
+                    onClick = {
+                        jogo.id?.let { viewModel.removerDaColecao(it) }
+                        jogoEmEdicao = null
+                    },
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Remover",
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Excluir")
                 }
             }
         )

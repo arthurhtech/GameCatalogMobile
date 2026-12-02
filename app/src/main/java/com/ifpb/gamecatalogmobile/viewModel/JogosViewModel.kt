@@ -19,7 +19,6 @@ class JogosViewModel : ViewModel() {
 
     private val repository = JogosRepository()
 
-    // Estados da tela Explorar (RAWG)
     private val _jogosPopulares = MutableStateFlow<List<JogoRawg>>(emptyList())
     val jogosPopulares: StateFlow<List<JogoRawg>> = _jogosPopulares.asStateFlow()
 
@@ -29,11 +28,9 @@ class JogosViewModel : ViewModel() {
     private val _filtroAtual = MutableStateFlow(FiltroCatalogo.RELEVANTES)
     val filtroAtual: StateFlow<FiltroCatalogo> = _filtroAtual.asStateFlow()
 
-    // Estados da tela Favoritos (MockAPI)
     private val _minhaColecao = MutableStateFlow<List<JogoColecao>>(emptyList())
     val minhaColecao: StateFlow<List<JogoColecao>> = _minhaColecao.asStateFlow()
 
-    // Estados de UI (Carregamento inicial, Paginação e Erro)
     private val _carregando = MutableStateFlow(false)
     val carregando: StateFlow<Boolean> = _carregando.asStateFlow()
 
@@ -61,7 +58,7 @@ class JogosViewModel : ViewModel() {
         carregarJogosPopulares()
     }
 
-    // RAWG (Carrega a primeira página da vitrine, busca ou filtro)
+    // Primeiro GET
     fun carregarJogosPopulares() {
         paginaAtual = 1
         fimDaLista = false
@@ -85,7 +82,7 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    // RAWG (Carrega as próximas páginas ao chegar no fim da rolagem)
+    // Carrega mais com rolagem
     fun carregarMaisJogos() {
         if (_carregando.value || _carregandoMais.value || fimDaLista) return
 
@@ -112,7 +109,7 @@ class JogosViewModel : ViewModel() {
         }
     }
 
-    // MockAPI (CRUD da coleção)
+    // CRUD Favoritos
     fun carregarMinhaColecao() {
         viewModelScope.launch {
             try {

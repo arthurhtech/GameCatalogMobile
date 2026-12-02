@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                 val jogosViewModel: JogosViewModel = viewModel()
                 var abaSelecionada by rememberSaveable { mutableIntStateOf(0) }
 
-                // Atualiza a estante sempre que entrar na aba Favoritos
+                // Atualiza Favoritos
                 LaunchedEffect(abaSelecionada) {
                     if (abaSelecionada == 1) {
                         jogosViewModel.carregarMinhaColecao()
