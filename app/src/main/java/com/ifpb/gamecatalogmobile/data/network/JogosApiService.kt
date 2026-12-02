@@ -7,7 +7,7 @@ import retrofit2.http.*
 interface JogosApiService {
 
 
-    @GET("https://api.rawg.io/api/games")
+    @GET("games")
     suspend fun buscarJogos(
         @Query("key") apiKey: String,
         @Query("search") busca: String? = null,
